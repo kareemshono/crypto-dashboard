@@ -126,4 +126,10 @@
   html {
     @apply font-sans;
   }
+}body {
+  @apply antialiased;
+}
+
+.dark body {
+  @apply bg-slate-950;
 }

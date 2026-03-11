@@ -22,7 +22,7 @@ export default function ThemeSwitcher() {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative w-7 h-7 rounded-lg bg-gray-100 dark:bg-gray-800 
-                 border border-gray-300 dark:border-gray-700 
+                 border border-gray-300 dark:border-gray-700  cursor-pointer
                  flex items-center justify-center mr-3 lg:mr-0
                 mb-1
                  transition-all duration-300 hover:scale-110 hover:shadow-xl

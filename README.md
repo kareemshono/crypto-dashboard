@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crypto Dashboard
 
-## Getting Started
+A real-time cryptocurrency dashboard built with Next.js that streams live market data from Binance.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Live cryptocurrency prices using Binance WebSocket API
+- Search and sort markets
+- Market detail page with live updates
+- Favorite markets (stored locally)
+- Recently viewed markets
+- Responsive UI
+- Dark / Light theme support
+- Loading skeletons and connection status indicator
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React
+- TypeScript
+- TailwindCSS
+- shadcn/ui components
+- Binance WebSocket API
+- next-themes for dark mode
+
+## Architecture
+
+The project follows a modular architecture separating:
+
+- **Hooks** → data fetching and state logic
+- **Components** → UI presentation
+- **Routes** → page structure
+- **Utilities** → shared helpers
+
+```
+src
+├── app
+│   ├── hooks
+│   ├── markets
+│   └── types
+├── components
+│   ├── layout
+│   ├── sections
+│   └── ui
+└── lib
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Data Flow
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Markets are streamed in real time using Binance WebSocket connections.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+Binance WebSocket
+       ↓
+useBinanceMarkets Hook
+       ↓
+MarketsList Component
+       ↓
+MarketCard
+```
 
-## Learn More
+For the detail page:
 
-To learn more about Next.js, take a look at the following resources:
+```
+Dynamic Route /markets/[symbol]
+         ↓
+useMarketDetail Hook
+         ↓
+MarketDetailCard
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Persistence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Two features use browser local storage:
 
-## Deploy on Vercel
+- **Favorites**
+- **Recently Viewed Markets**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+These are abstracted using utility functions in:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+lib/localstorage.ts
+```
+
+## Setup
+
+Install dependencies:
+
+```
+npm install
+```
+
+Run development server:
+
+```
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:3000
+```
+
+## Design Decisions
+
+- WebSockets used instead of REST polling for real-time updates
+- Hooks used to isolate data logic from UI
+- Local storage used instead of a database for persistence
+- TailwindCSS used for rapid UI development
+

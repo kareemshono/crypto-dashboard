@@ -1,11 +1,12 @@
 import Image from "next/image";
-import MarketsList from "./markets-list/page";
+import MarketsList from "./markets/page";
+import MarketsPage from "./markets/page";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans ">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white  sm:items-start">
-        <MarketsList />
+      <main className="flex min-h-screen w-full  flex-col items-center justify-between  bg-white dark:bg-slate-950  sm:items-start">
+        <MarketsPage/>
       </main>
     </div>
   );

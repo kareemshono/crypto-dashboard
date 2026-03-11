@@ -1,6 +1,6 @@
 "use client";
 import { ThemeProvider } from "next-themes";
-export default function ThemeProviderClient({
+export default function ThemeClientProvider({
   children,
 }: {
   children: React.ReactNode;
